@@ -1,0 +1,89 @@
+Wed Dec 23 00:31:25 UTC 2026
+8f75d456677fd2e976e8636ab18042a196f5dae7
+0084bb90b4b1442aa0a926f0d3e422602cdc6e1a877a161fd4ab9a0b25d6e66b  rust-toolchain.toml
+Lean (version 4.37.1, arm64-apple-darwin24.6.0, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+rustc 1.100.1 (20ddd0171 2026-11-25)
+binary: rustc
+commit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf
+commit-date: 2026-11-25
+host: aarch64-apple-darwin
+release: 1.100.1
+LLVM version: 23.1.5
+ProductName:		macOS
+ProductVersion:		27.3
+BuildVersion:		26C62
+arm64
+6ce7311e7b8dcba8ef088ebe1fd4440df6ab848557ef7d774aed7b2553f4accb  RunTrial.lean
+c488b389aec2ec9d0416b6e3aa274f3f63232b06b5f0c3a96549b2de872e2823  CustodyCases.lean
+64639feb85e71fe1bc3b552d32c92ab38cb1a74e3a010d2afda6f60bd2c78752  CustodyControls.lean
+3d8d1ab1fe227aa1ba58b42d88228b18be506af39be02889f0e611b56743831d  CustodyFiles.lean
+65309decbb174e3013cfd59f407a850e38d0f234e2e89b60e055222e7a0cec15  CustodyPlayback.lean
+c286a12667c64f918b6ece268ccb79836a9e09f899a0df7a50dd2e008aee9e6d  combined/custody/PREDICTION.md
+253ce394b29877812e7b813862a723b7cd6aba3bde9c8df27b9941946e59dd35  combined/store/src/commit.s
+2cb8c2a4fc5bc185b6d9b9cdcdec7a0b7fae66af2ff0d80019b298ac8e883be1  combined/custody/Cargo.lock
+dd78af07c78e1818de49bff5e2190da01c85108f86829a4406792ac76529f127  combined/custody/Cargo.toml
+59c50b9cb3fb735226e328a9048755321a486e9314e1da8696a37addf7f63d35  combined/custody/build.rs
+17105790ff36fcd8881499afe07184c968840faf84db49398606bd9677d88dad  combined/custody/src/audit.rs
+c3e99464db8508054a3095d308a7bd841a405c28176cbd0a2136a4d385dafad3  combined/custody/src/block.rs
+fd90c0641322f556c84f7b3c4653e5385299780bf604ac4014734332fc776d9c  combined/custody/src/controls.rs
+445b9ff54c0228b58c6f2c249c09a7da559fd1f957d216007da1b7c8ce9bd96b  combined/custody/src/hardware.rs
+731c6d3ce95e3fc3e14e21700694b01227b8cc5d793ebadce83b98222e74ee33  combined/custody/src/main.rs
+ad23a0ca95c3068701db74ea35c6a3d4b4466b47e03bc7a0dfdfdb84fea3387a  combined/custody/src/wire.rs
+2b671354a90128e9d41b3642b37a33d6d189ee24c226c110c813cd8956156b55  native-target/release/read-custody
+Guarded source
+1728 jobs, 12840 checkpoints
+Ticket compiler, CA1 and ARM64
+1728 jobs, 12840 checkpoints
+PASS 18 changed CR1 records rejected
+PASS substituted image, program, read, selector and owner withdrawal
+Wed Dec 23 00:31:35 UTC 2026
+e11b4b0021e54f181c118a5fbe2dcc0ba06303faffef60fc9d82517f1b23e931  combined/stable1/image.bin
+77951fcd82ec23c15799d22438dd1ad9206c777bcfeba26da83a7537c04fbad7  combined/stable1/model.bin
+77951fcd82ec23c15799d22438dd1ad9206c777bcfeba26da83a7537c04fbad7  combined/stable1/source.bin
+Rust model
+1728 jobs, 864 successful audits, 2592 probes, 62208 work, 20736 time
+[1530, 72, 126] [refuse, share, copy], 198 claims
+1608 nonempty cuts and refusals on retry, 210 payload reads, 1410 unresolved debits
+after instruction 31 (zero based) 198
+after instruction 32 (zero based) 198
+after instruction 33 (zero based) 198
+after instruction 34 (zero based) 198
+after instruction 37 (zero based) 126
+after instruction 38 (zero based) 126
+after instruction 41 (zero based) 84
+after instruction 42 (zero based) 84
+after instruction 45 (zero based) 84
+after instruction 47 (zero based) 42
+after instruction 51 (zero based) 48
+after instruction 53 (zero based) 24
+after instruction 54 (zero based) 198
+12840 checkpoints, 5293380 bytes
+PASS program, read, selector, live limit, group withdrawal, independent copy and misissued handle controls
+77951fcd82ec23c15799d22438dd1ad9206c777bcfeba26da83a7537c04fbad7  combined/stable1/model.cr1
+Rust native
+PASS linked normal return and stops [31, 32, 33, 34, 37, 38, 41, 42, 45, 47, 51, 53, 54], 238 invalid bindings refused
+1728 jobs, 864 successful audits, 2592 probes, 62208 work, 20736 time
+[1530, 72, 126] [refuse, share, copy], 198 claims
+1608 nonempty cuts and refusals on retry, 210 payload reads, 1410 unresolved debits
+after instruction 31 (zero based) 198
+after instruction 32 (zero based) 198
+after instruction 33 (zero based) 198
+after instruction 34 (zero based) 198
+after instruction 37 (zero based) 126
+after instruction 38 (zero based) 126
+after instruction 41 (zero based) 84
+after instruction 42 (zero based) 84
+after instruction 45 (zero based) 84
+after instruction 47 (zero based) 42
+after instruction 51 (zero based) 48
+after instruction 53 (zero based) 24
+after instruction 54 (zero based) 198
+12840 checkpoints, 5293380 bytes
+PASS program, read, selector, live limit, group withdrawal, independent copy and misissued handle controls
+77951fcd82ec23c15799d22438dd1ad9206c777bcfeba26da83a7537c04fbad7  combined/stable1/native.cr1
+Wed Dec 23 00:31:36 UTC 2026
+1728 jobs, 12840 checkpoints
+PASS CR1 reader checked every job, prefix, effect, bill and receipt
+ 5293380 combined/stable1/source.bin
+Wed Dec 23 00:31:40 UTC 2026
+PASS

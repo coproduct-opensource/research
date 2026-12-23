@@ -1,0 +1,19 @@
+PASS linked normal return and stops [31, 32, 33, 34, 37, 38, 41, 42, 45, 47, 51, 53, 54], 238 invalid bindings refused
+1728 jobs, 864 successful audits, 2592 probes, 62208 work, 20736 time
+[1530, 72, 126] [refuse, share, copy], 198 claims
+1608 nonempty cuts and refusals on retry, 210 payload reads, 1410 unresolved debits
+after instruction 31 (zero based) 198
+after instruction 32 (zero based) 198
+after instruction 33 (zero based) 198
+after instruction 34 (zero based) 198
+after instruction 37 (zero based) 126
+after instruction 38 (zero based) 126
+after instruction 41 (zero based) 84
+after instruction 42 (zero based) 84
+after instruction 45 (zero based) 84
+after instruction 47 (zero based) 42
+after instruction 51 (zero based) 48
+after instruction 53 (zero based) 24
+after instruction 54 (zero based) 198
+12840 checkpoints, 5293380 bytes
+PASS program, read, selector, live limit, group withdrawal, independent copy and misissued handle controls

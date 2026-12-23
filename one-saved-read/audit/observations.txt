@@ -1,0 +1,14 @@
+emit
+real 8.38
+user 8.29
+sys 0.07
+compile
+real 0.26
+user 0.49
+sys 0.05
+write
+real 0.06
+user 0.00
+sys 0.00
+check
+PASS 4642 ordered plans, 568301 bytes, eight changes rejected

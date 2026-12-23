@@ -1,0 +1,6 @@
+inputs recodings permutations rules origins (29, 725, 12, 81, 3)
+triples 531441 histogram 162 varying 156 fixed 6 kit+separation 6
+append 3->4 responsive true permutations 12 kit [1, 1, 0]
+two colours 256 rules 8 survivors including majority
+ordered pairs 525625 constant report 455625 biased 70000
+report tables 433 smaller 0 optimal 60/243

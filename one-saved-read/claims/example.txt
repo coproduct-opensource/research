@@ -1,0 +1,12 @@
+CA1 bytes (decimal) [67, 65, 1, 2, 0, 2, 1, 1, 2, 0, 1, 2, 0, 1]
+both rights | handle 0 | 0=true, 1=true | work 47, time 15 | share
+copy only | handle 0 | 0=true, 1=true | work 47, time 15 | copy
+no route | handle 0 | 0=true, 1=true | work 47, time 15 | refuse
+early stop | handle 0 | 0=false | work 25, time 9 | refuse
+read withdrawn | rejected before execution
+byte removed | rejected before execution
+Images of abcde and 012. Does the extra majority output commute?
+spin | cabed | 021 | true
+exchange | dddae | 102 | true
+merge | abaae | 002 | false
+abc | merge then switch = aba | switch then merge = aab

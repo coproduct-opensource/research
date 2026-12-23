@@ -1,0 +1,8 @@
+# Preserve the exact bytes in the research inventory, including vendor licenses.
+one-saved-read/** -text
+one-saved-read/paper/fonts/**/*.ttf binary
+one-saved-read/paper.pdf binary
+# Keep upstream OFL notices verbatim.
+one-saved-read/paper/fonts/source-code-pro/LICENSE.md whitespace=cr-at-eol
+one-saved-read/paper/fonts/source-sans/LICENSE.md whitespace=-blank-at-eol
+one-saved-read/paper/fonts/noto-sans-math/OFL.txt whitespace=-blank-at-eol

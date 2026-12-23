@@ -1,0 +1,125 @@
+name: One saved read
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  merge_group:
+  workflow_dispatch:
+    inputs:
+      cold:
+        description: Skip every cache and run two full builds
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: saved-read-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  paper:
+    name: Rebuild paper and check references
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: one-saved-read
+        shell: bash
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Install pinned wheels in a clean environment
+        run: |
+          python -m venv "$RUNNER_TEMP/paper-env"
+          "$RUNNER_TEMP/paper-env/bin/python" -m pip install --disable-pip-version-check --require-hashes --only-binary=:all: -r paper/requirements.txt
+      - name: Verify page structure, proof links, counts and exact PDF bytes
+        run: '"$RUNNER_TEMP/paper-env/bin/python" -B paper/build.py --check'
+
+  replay:
+    name: Proof and native checkpoints
+    runs-on: macos-15
+    timeout-minutes: 35
+    defaults:
+      run:
+        working-directory: one-saved-read
+        shell: bash
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check the machine and pinned Rust tools
+        run: >-
+          rustc -Vv | /usr/bin/grep -Fx 'host: aarch64-apple-darwin'
+      - name: Restore the release archive
+        if: ${{ !inputs.cold }}
+        id: compiler
+        continue-on-error: true
+        timeout-minutes: 5
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ runner.temp }}/lean.tar.zst
+          key: lean-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('one-saved-read/lean-toolchain', '.github/lean-macos-arm64.sha256') }}
+      - name: Read the Lean version once
+        run: /usr/bin/sed -n 's|^leanprover/lean4:v\([0-9.]*\)$|VERSION=\1|p' lean-toolchain >> "$GITHUB_ENV"
+      - name: Download the official archive on a cache miss
+        if: steps.compiler.outputs.cache-hit != 'true'
+        run: >-
+          /usr/bin/curl --proto '=https' --proto-redir '=https' --retry 3 -fsSL
+          "https://github.com/leanprover/lean4/releases/download/v$VERSION/lean-$VERSION-darwin_aarch64.tar.zst"
+          -o "$RUNNER_TEMP/lean.tar.zst"
+      - name: Verify the digest even on a cache hit
+        run: >-
+          /usr/bin/shasum -a 256 "$RUNNER_TEMP/lean.tar.zst" |
+          /usr/bin/grep -Fx -- "$(/bin/cat ../.github/lean-macos-arm64.sha256)  $RUNNER_TEMP/lean.tar.zst"
+      - run: /bin/mkdir "$RUNNER_TEMP/lean"
+      - run: zstd -dc "$RUNNER_TEMP/lean.tar.zst" | /usr/bin/tar -C "$RUNNER_TEMP/lean" -xf - --strip-components=1
+      - run: /usr/bin/printf '%s/lean/bin\n' "$RUNNER_TEMP" >> "$GITHUB_PATH"
+      - name: Check every source and reject extra files
+        run: lean --run Replay.lean --inventory | /usr/bin/cmp SHA256SUMS -
+      - name: Challenge the importer, cache and proof audit
+        run: lean -DwarningAsError=true --run Replay.lean --controls
+      - name: Restore the most recent compatible proof objects
+        if: ${{ !inputs.cold }}
+        id: objects
+        continue-on-error: true
+        timeout-minutes: 4
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: one-saved-read/build/cache
+          key: proof-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('one-saved-read/lean-toolchain', '.github/lean-macos-arm64.sha256', 'one-saved-read/Replay.lean') }}-${{ hashFiles('one-saved-read/universal/*.lean', 'one-saved-read/interaction/*.lean', 'one-saved-read/Result.lean') }}
+          restore-keys: |
+            proof-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('one-saved-read/lean-toolchain', '.github/lean-macos-arm64.sha256', 'one-saved-read/Replay.lean') }}-
+      - name: Check object digests, rebuild callers and run all comparisons
+        if: ${{ !inputs.cold }}
+        run: lean -DwarningAsError=true --run Replay.lean --dev
+      - name: Require two cold builds including Apple Silicon
+        if: github.event_name != 'pull_request'
+        run: lean -DwarningAsError=true --run Replay.lean --repeat --native
+      - name: Read the paired controls and dependency closure
+        run: lean --run tools/Read.lean mark-peak
+      - run: lean --run tools/Read.lean scope-main --deps > "$RUNNER_TEMP/closure.tsv"
+      - name: Check logical costs on the scaling family
+        run: lean --run Replay.lean --timing
+      - name: Save only a verified archive from main
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main' && steps.compiler.outputs.cache-hit != 'true'
+        continue-on-error: true
+        timeout-minutes: 5
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ runner.temp }}/lean.tar.zst
+          key: ${{ steps.compiler.outputs.cache-primary-key }}
+      - name: Save only checked development objects from main
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main' && steps.objects.outputs.cache-hit != 'true'
+        continue-on-error: true
+        timeout-minutes: 4
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: one-saved-read/build/cache
+          key: ${{ steps.objects.outputs.cache-primary-key }}
